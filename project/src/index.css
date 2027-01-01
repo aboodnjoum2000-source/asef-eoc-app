@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-100 font-body antialiased;
+}
+
+.font-heading {
+  font-family: 'Cairo', sans-serif;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(79, 159, 165, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 159, 165, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.card-glow {
+  box-shadow: 0 0 0 1px rgba(79, 159, 165, 0.15), 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+}
