@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ShieldAlert, Copyright } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
@@ -8,7 +8,16 @@ import Contact from '@/components/Contact';
 import OpsConsole from '@/components/OpsConsole';
 
 function App() {
-  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(() => location.hash === '#demo');
+  useEffect(() => {
+    const sync = () => setDemoOpen(location.hash === '#demo');
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const closeMap = useCallback(() => {
+    setDemoOpen(false);
+    if (location.hash === '#demo') history.replaceState(null, '', '#top');
+  }, []);
   const [requestedPlan, setRequestedPlan] = useState<string | null>(null);
 
   const openContactWithPlan = (planName: string) => {
@@ -19,7 +28,7 @@ function App() {
   return (
     <div className="min-h-screen bg-neutral-950">
       <Navbar />
-      <Hero onStartDemo={() => setDemoOpen(true)} />
+      <Hero onStartDemo={() => { location.hash = 'demo'; setDemoOpen(true); }} />
       <Features />
       <Trust />
       <Plans onContact={openContactWithPlan} />
@@ -38,7 +47,7 @@ function App() {
         </div>
       </footer>
 
-      <OpsConsole open={demoOpen} onClose={() => setDemoOpen(false)} />
+      <OpsConsole open={demoOpen} onClose={closeMap} />
     </div>
   );
 }

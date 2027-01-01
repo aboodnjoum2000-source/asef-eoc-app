@@ -1,4 +1,4 @@
-import { type LucideIcon, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export function Hero({ onStartDemo }: { onStartDemo: () => void }) {
   return (
@@ -23,7 +23,7 @@ export function Hero({ onStartDemo }: { onStartDemo: () => void }) {
               onClick={onStartDemo}
               className="w-full rounded-xl bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/30 transition hover:-translate-y-0.5 hover:bg-brand-400 sm:w-auto"
             >
-              جرّب غرفة العمليات مباشرة
+              افتح الخارطة
             </button>
             <a
               href="#plans"
