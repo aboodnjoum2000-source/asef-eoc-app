@@ -26,10 +26,10 @@ export function Hero({ onStartDemo }: { onStartDemo: () => void }) {
               افتح الخارطة
             </button>
             <a
-              href="#plans"
-              className="w-full rounded-xl border border-white/15 bg-white/5 px-8 py-4 text-base font-bold text-neutral-100 transition hover:border-brand-400/50 hover:text-brand-200 sm:w-auto"
+              href="#contact"
+              className="w-full rounded-xl border border-white/15 px-8 py-4 text-base font-bold text-white transition hover:border-brand-400/50 sm:w-auto"
             >
-              شاهد الباقات والأسعار
+              اطلب النظام
             </a>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-neutral-400">

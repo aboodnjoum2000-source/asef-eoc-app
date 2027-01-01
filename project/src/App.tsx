@@ -3,7 +3,6 @@ import { ShieldAlert, Copyright } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { Features, Trust } from '@/components/Sections';
-import Plans from '@/components/Plans';
 import Contact from '@/components/Contact';
 import OpsConsole from '@/components/OpsConsole';
 
@@ -18,21 +17,13 @@ function App() {
     setDemoOpen(false);
     if (location.hash === '#demo') history.replaceState(null, '', '#top');
   }, []);
-  const [requestedPlan, setRequestedPlan] = useState<string | null>(null);
-
-  const openContactWithPlan = (planName: string) => {
-    setRequestedPlan(planName);
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="min-h-screen bg-neutral-950">
       <Navbar />
       <Hero onStartDemo={() => { location.hash = 'demo'; setDemoOpen(true); }} />
       <Features />
       <Trust />
-      <Plans onContact={openContactWithPlan} />
-      <Contact planName={requestedPlan} />
+      <Contact />
 
       <footer className="border-t border-white/5 bg-neutral-950 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-neutral-500 sm:flex-row sm:px-6">

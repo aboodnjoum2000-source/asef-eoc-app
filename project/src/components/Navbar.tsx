@@ -17,7 +17,6 @@ export default function Navbar() {
         <nav className="hidden items-center gap-8 text-sm text-neutral-300 md:flex">
           <a href="#features" className="transition hover:text-brand-300">المزايا</a>
           <a href="#demo" className="transition hover:text-brand-300">العرض الحي</a>
-          <a href="#plans" className="transition hover:text-brand-300">الباقات</a>
           <a href="#trust" className="transition hover:text-brand-300">الأمان</a>
         </nav>
 
@@ -26,7 +25,7 @@ export default function Navbar() {
           className="flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-400"
         >
           <Phone className="h-4 w-4" />
-          اطلب عرضاً
+          اطلب النظام
         </a>
       </div>
 

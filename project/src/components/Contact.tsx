@@ -6,7 +6,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_-dbQDeQhWTuav954L_o2Bw_44MMtelv';
 
 type Submission = 'idle' | 'sending' | 'saved' | 'failed';
 
-export default function Contact({ planName }: { planName: string | null }) {
+export default function Contact() {
   const [org, setOrg] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -36,7 +36,7 @@ export default function Contact({ planName }: { planName: string | null }) {
           organization: org.trim(),
           contact_name: name.trim(),
           phone: phone.trim(),
-          plan: planName ?? 'غير محددة',
+          plan: 'غير محددة',
         }),
       });
       setSubmission(response.ok && (response.status === 200 || response.status === 201)
@@ -50,7 +50,7 @@ export default function Contact({ planName }: { planName: string | null }) {
   };
 
   const whatsappText = encodeURIComponent(
-    `مرحباً، أرغب بطلب عرض لنظام ASEF EOC:\nالمؤسسة: ${org.trim()}\nالمسؤول: ${name.trim()}\nالهاتف: ${phone.trim()}\nالباقة: ${planName ?? 'غير محددة'}`
+    `مرحباً، أرغب بطلب عرض لنظام ASEF EOC:\nالمؤسسة: ${org.trim()}\nالمسؤول: ${name.trim()}\nالهاتف: ${phone.trim()}`
   );
 
   if (submission === 'saved' || submission === 'failed') {
@@ -64,7 +64,7 @@ export default function Contact({ planName }: { planName: string | null }) {
               <h2 className="mt-6 font-heading text-2xl font-black text-white">تم استلام طلبكم</h2>
               <p className="mt-3 text-neutral-300">
                 شكراً {name.trim()}! سنتواصل مع مؤسسة «{org.trim()}» لترتيب التجربة ومناقشة عرض السعر
-                {planName ? ` لباقة ${planName}` : ''}.
+                .
               </p>
             </div>
           ) : (
@@ -171,10 +171,6 @@ export default function Contact({ planName }: { planName: string | null }) {
               className="mt-2 w-full rounded-xl border border-white/10 bg-neutral-950/70 px-4 py-3 text-left text-white outline-none transition placeholder:text-neutral-600 focus:border-brand-400/60"
             />
           </label>
-
-          <div className="mt-5 rounded-xl bg-brand-500/10 px-4 py-3 text-sm text-brand-200 ring-1 ring-brand-400/25">
-            الباقة المطلوبة: <strong>{planName ?? 'غير محددة — سنقترح الأنسب'}</strong>
-          </div>
 
           <button
             type="submit"
